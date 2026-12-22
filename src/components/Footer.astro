@@ -3,21 +3,19 @@ import { profile } from '../data/profile';
 ---
 
 <footer class="site-footer" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p>
-        I’m looking for applied AI and machine learning engineering roles in Sydney, and I’m always
-        happy to talk with founders working on trustworthy AI.
-      </p>
-      <p><a class="site-footer__email" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-    </div>
-    <nav aria-label="Footer">
-      <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
-      <a href="/bookshelf">Bookshelf</a>
-      <a href="/favourites">Favourites</a>
-    </nav>
-    <p class="site-footer__copy">&copy; {new Date().getFullYear()} {profile.name}</p>
+  <div>
+    <h2>Get in touch</h2>
+    <p>
+      I’m looking for applied AI and machine learning engineering roles in Sydney, and I’m always
+      happy to talk with founders working on trustworthy AI.
+    </p>
+    <p><a class="site-footer__email" href={`mailto:${profile.email}`}>{profile.email}</a></p>
   </div>
+  <nav aria-label="Footer">
+    <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+    <a href="/bookshelf/">Bookshelf</a>
+    <a href="/favourites/">Favourites</a>
+  </nav>
+  <p class="site-footer__copy">&copy; {new Date().getFullYear()} {profile.name}</p>
 </footer>

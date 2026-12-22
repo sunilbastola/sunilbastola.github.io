@@ -2,15 +2,15 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
-import ProjectList from '../components/ProjectList.astro';
+import WeakToStrongDemo from '../components/WeakToStrongDemo.astro';
 import WritingEmpty from '../components/WritingEmpty.astro';
-import WeakToStrong from '../components/WeakToStrong.astro';
 import { getCollection } from 'astro:content';
 import profilePhoto from '../assets/sunil-portrait.jpg';
 import { sortPosts } from '../utils/format';
-import { profile, aiExperience } from '../data/profile';
+import { profile, aiExperience, projects, weakToStrong } from '../data/profile';
 
 const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft)).slice(0, 5);
+const [weak, strong, ceiling] = weakToStrong.results;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -26,108 +26,118 @@ const jsonLd = {
 <BaseLayout title={`${profile.name}, ${profile.role}`} exactTitle wide>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
-  <section class="hero">
-    <div class="wrap">
-      <Image
+  <section class="intro home-bio">
+    <h1>
+      I’m <Image
         src={profilePhoto}
-        alt="Portrait of Sunil Bastola"
-        class="hero__photo"
-        width={176}
-        height={176}
+        alt=""
+        class="portrait"
+        width={104}
+        height={104}
         densities={[1, 2, 3]}
         loading="eager"
         fetchpriority="high"
       />
-      <div class="home-bio">
-        <h1>Hi, I’m {profile.name}.</h1>
-        <p class="hero__role">{profile.tagline}</p>
-        <p>
-          I build and test AI systems people can trust. I’ve worked on deepfake detection at Truuth,
-          AI safety at TARA, and multi-agent simulations at Gigascale Laboratories.
-        </p>
-        <p class="home-links">
-          <a class="button" href="/resume">Read my resume</a>
-          <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
-          <a href="#contact">Email</a>
-        </p>
-      </div>
+      {profile.name}, an applied AI engineer focused on trustworthy AI.
+    </h1>
+    <div>
+      <p>
+        I build and test AI systems people can trust. I’ve worked on deepfake detection at Truuth,
+        AI safety at TARA, and multi-agent simulations at Gigascale Laboratories.
+      </p>
+      <p class="home-links">
+        <a href="/resume/">Resume</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">Email</a>
+      </p>
     </div>
   </section>
 
-  <div class="wrap">
-    <section class="row" id="writing">
+  <section class="lab" id="work">
+    <div class="lab__text">
+      <h2>{weakToStrong.question}</h2>
+      <p>
+        Try it here. The teacher learns from examples, and some of them are wrong. The student
+        learns only from the teacher, and usually ends up better. The percentages show how much of
+        the truth each one gets right.
+      </p>
+      <p>
+        I ran the real experiment by adapting OpenAI’s code. On science questions, Qwen2.5-0.5B
+        scored {weak.value}%. Llama-3.2-3B, taught only by Qwen, scored <strong
+          >{strong.value}%</strong
+        >. Taught with the true answers, it scored {ceiling.value}%. That’s one run with one random
+        seed. <a href={weakToStrong.url}>See the code</a>
+      </p>
+    </div>
+    <WeakToStrongDemo />
+  </section>
+
+  <div class="pair">
+    <section id="writing">
       <h2 class="home-section-title">Writing</h2>
-      <div>
-        <p>I write about AI, engineering, philosophy and startups.</p>
+      <p>I write about AI, engineering, philosophy and startups.</p>
+      {
+        posts.length > 0 ? (
+          <>
+            <PostList posts={posts} />
+            <a href="/blog/">All writing</a>
+          </>
+        ) : (
+          <WritingEmpty />
+        )
+      }
+    </section>
+
+    <section>
+      <h2>Also built</h2>
+      <ul class="built">
         {
-          posts.length > 0 ? (
-            <>
-              <PostList posts={posts} />
+          projects.map((p) => (
+            <li>
+              <a href={p.url}>{p.name}</a>
               <p>
-                <a href="/blog">All writing</a>
+                {p.summary}
+                {p.credit.startsWith('Group') && ' Group coursework.'}
               </p>
-            </>
-          ) : (
-            <WritingEmpty />
-          )
+            </li>
+          ))
         }
-      </div>
-    </section>
-
-    <section class="row" id="work">
-      <h2>Featured project</h2>
-      <WeakToStrong heading="h3" />
-    </section>
-
-    <section class="row">
-      <h2>More projects</h2>
-      <ProjectList />
-    </section>
-
-    <section class="row">
-      <h2>AI work</h2>
-      <div>
-        <ul class="timeline">
-          {
-            aiExperience.map((r) => (
-              <li>
-                <div>
-                  <h3>{r.url ? <a href={r.url}>{r.org}</a> : r.org}</h3>
-                  <span class="muted">{r.dates}</span>
-                </div>
-                <p>
-                  <strong>{r.title}.</strong> {r.short}
-                </p>
-              </li>
-            ))
-          }
-        </ul>
-        <p>
-          I have a Master of IT in Artificial Intelligence from Macquarie University (WAM 80.0,
-          Distinction) and an engineering background. <a href="/resume">See the full resume</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="row" id="founder">
-      <h2>Starting things</h2>
-      <div class="founder">
-        <div>
-          <h3>Heynomad</h3>
-          <p>
-            In 2021 I founded a mobile app connecting travellers, and led its product development
-            and user research. It reached a few hundred users before closing.
-          </p>
-        </div>
-        <div>
-          <h3>MUNSA</h3>
-          <p>
-            I’m a founding member of the Macquarie University Nepalese Students Association, and
-            lead communications for a community of 100+ members.
-          </p>
-        </div>
-      </div>
+      </ul>
+      <a href="/projects/">Project details</a>
     </section>
   </div>
+
+  <section class="jobs">
+    <h2>AI work so far</h2>
+    <ul>
+      {
+        aiExperience.map((r) => (
+          <li>
+            <h3>{r.url ? <a href={r.url}>{r.org}</a> : r.org}</h3>
+            <p>
+              <b>{r.title}</b>
+              <br />
+              {r.short}
+            </p>
+            <span>{r.dates}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      I have an engineering background and a Master of IT in Artificial Intelligence from Macquarie
+      University (WAM 80.0, Distinction). <a href="/resume/">Full resume</a>
+    </p>
+  </section>
+
+  <section class="founder" id="founder">
+    <h2>I like starting things</h2>
+    <p>
+      In 2021 I founded <b>Heynomad</b>, a mobile app connecting travellers, and led its product
+      development and user research. It reached a few hundred users before closing. I’m also a
+      founding member of <b>MUNSA</b>, the Macquarie University Nepalese Students Association, and
+      lead communications for a community of 100+ members.
+    </p>
+  </section>
 </BaseLayout>

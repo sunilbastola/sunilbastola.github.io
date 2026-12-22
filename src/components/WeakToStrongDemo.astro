@@ -1,0 +1,127 @@
+---
+import {
+  LESSONS,
+  accuracy,
+  grid,
+  makeStudent,
+  makeTeacher,
+  pack,
+  rng,
+  truth,
+} from '../utils/weak-to-strong';
+
+// The first picture is worked out at build time, so it appears with the page.
+// This seed gives a run close to the average of 60, not a lucky one.
+const SEED = 38;
+const MISTAKES = 20;
+const random = rng(SEED);
+const teacher = makeTeacher(random, MISTAKES / 100);
+const student = makeStudent(teacher.answer, random);
+student.learn(LESSONS);
+const taught = grid(teacher.answer);
+const learned = student.cells();
+const pct = (cells: boolean[]) => `${Math.round(accuracy(cells) * 100)}%`;
+---
+
+<div class="demo" id="demo">
+  <figure>
+    <canvas data-cells={pack(grid(truth))} role="img" aria-label="A square split in two by a wave"
+    ></canvas>
+    <figcaption><b>The truth</b> Neither model sees all of this.</figcaption>
+  </figure>
+  <figure>
+    <canvas
+      id="demo-teacher"
+      data-cells={pack(taught)}
+      role="img"
+      aria-label="The teacher’s answers, with scattered wrong patches"></canvas>
+    <figcaption>
+      <b>Weak teacher <output id="demo-teacher-score">{pct(taught)}</output></b> Copies its nearest example,
+      mistakes included.
+    </figcaption>
+  </figure>
+  <figure>
+    <canvas
+      id="demo-student"
+      data-cells={pack(learned)}
+      role="img"
+      aria-label="The student’s answers, with most of the wrong patches gone"></canvas>
+    <figcaption>
+      <b>Strong student <output id="demo-student-score">{pct(learned)}</output></b> Sees only the teacher’s
+      answers.
+    </figcaption>
+  </figure>
+  <form>
+    <label for="demo-mistakes">
+      Examples the teacher learned wrong: <output id="demo-mistakes-value">{MISTAKES}%</output>
+    </label>
+    <input id="demo-mistakes" type="range" min="0" max="50" step="5" value={MISTAKES} />
+    <button type="submit">Train again</button>
+  </form>
+</div>
+
+<script>
+  import {
+    LESSONS,
+    SIZE,
+    accuracy,
+    grid,
+    makeStudent,
+    makeTeacher,
+    rng,
+    unpack,
+  } from '../utils/weak-to-strong';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const demo = $('demo');
+  const teacherCanvas = $<HTMLCanvasElement>('demo-teacher');
+  const studentCanvas = $<HTMLCanvasElement>('demo-student');
+  const slider = $<HTMLInputElement>('demo-mistakes');
+  const BLUE = [38, 78, 224, 255];
+  const ORANGE = [240, 138, 60, 255];
+
+  function draw(canvas: HTMLCanvasElement, cells: boolean[]) {
+    canvas.width = canvas.height = SIZE;
+    const ctx = canvas.getContext('2d')!;
+    const image = ctx.createImageData(SIZE, SIZE);
+    cells.forEach((c, i) => image.data.set(c ? BLUE : ORANGE, i * 4));
+    ctx.putImageData(image, 0, 0);
+  }
+
+  const percent = (cells: boolean[]) => `${Math.round(accuracy(cells) * 100)}%`;
+
+  demo.querySelectorAll('canvas').forEach((c) => draw(c, unpack(c.dataset.cells!)));
+
+  let frame = 0;
+  function train() {
+    cancelAnimationFrame(frame);
+    const random = rng(Math.floor(Math.random() * 1e9));
+    const teacher = makeTeacher(random, Number(slider.value) / 100);
+    const taught = grid(teacher.answer);
+    draw(teacherCanvas, taught);
+    $('demo-teacher-score').textContent = percent(taught);
+
+    const student = makeStudent(teacher.answer, random);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = still ? LESSONS : LESSONS / 48;
+    let seen = 0;
+    const learn = () => {
+      student.learn(step);
+      seen += step;
+      const cells = student.cells();
+      draw(studentCanvas, cells);
+      $('demo-student-score').textContent = percent(cells);
+      if (seen < LESSONS) frame = requestAnimationFrame(learn);
+    };
+    learn();
+  }
+
+  slider.addEventListener('input', () => {
+    $('demo-mistakes-value').textContent = `${slider.value}%`;
+    train();
+  });
+  demo.querySelector('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    train();
+  });
+</script>

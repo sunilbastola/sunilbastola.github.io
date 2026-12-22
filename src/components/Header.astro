@@ -1,27 +1,25 @@
 ---
 const currentPath = Astro.url.pathname;
 const links = [
-  { href: '/blog', label: 'Writing' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/resume', label: 'Resume' },
+  { href: '/blog/', label: 'Writing' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/resume/', label: 'Resume' },
 ];
 ---
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="site-header__title" href="/">Sunil Bastola</a>
-    <nav class="site-header__nav" aria-label="Main">
-      {
-        links.map((l) => (
-          <a href={l.href} aria-current={currentPath.startsWith(l.href) ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))
-      }
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle theme"></button>
-  </div>
+  <a class="site-header__title" href="/">Sunil Bastola</a>
+  <nav class="site-header__nav" aria-label="Main">
+    {
+      links.map((l) => (
+        <a href={l.href} aria-current={currentPath.startsWith(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle theme"></button>
 </header>
 
 <script>

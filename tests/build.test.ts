@@ -47,11 +47,11 @@ describe.skipIf(!hasDist)('Build output', () => {
 
     it('has bio text', () => {
       expect($('.home-bio').text()).toContain('Sunil Bastola');
-      expect($('.home-bio').text()).toContain('Applied AI engineer focused on trustworthy AI');
+      expect($('.home-bio').text()).toContain('applied AI engineer focused on trustworthy AI');
     });
 
     it('always has Writing in the menu', () => {
-      expect($('.site-header__nav a[href="/blog"]').text().trim()).toBe('Writing');
+      expect($('.site-header__nav a[href="/blog/"]').text().trim()).toBe('Writing');
     });
 
     it('linkedin link is external with noopener', () => {
@@ -191,7 +191,9 @@ describe.skipIf(!hasDist)('Build output', () => {
 
       $('a[href^="/"], link[rel="icon"]').each((_, el) => {
         const path = $(el).attr('href')!.split('#')[0];
-        const found = [path, `${path}/index.html`].some((p) => existsSync(join(DIST, p)));
+        const found = [path, `${path.replace(/\/$/, '')}/index.html`].some((p) =>
+          existsSync(join(DIST, p))
+        );
         expect(found, `${page} links to ${path}`).toBe(true);
       });
 
