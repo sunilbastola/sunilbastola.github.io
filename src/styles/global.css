@@ -1089,6 +1089,21 @@ summary:hover {
   }
 }
 
+@media (max-width: 480px) {
+  /* Four links don't fit beside the name, so they take their own row. */
+  .site-header .wrap {
+    flex-wrap: wrap;
+    padding-top: 8px;
+    row-gap: 0;
+  }
+  .site-header__nav {
+    order: 1;
+    width: 100%;
+    gap: 22px;
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
