@@ -180,18 +180,6 @@ export const projects: Project[] = [
     note: 'This is one run with one random seed, so treat it as a demonstration and not a finding.',
   },
   {
-    slug: 'recidivism-bias',
-    name: 'Recidivism Bias Check',
-    url: 'https://github.com/sunilbastola/comp6400',
-    stack: 'Python, pandas, scikit-learn',
-    credit: 'Solo coursework, from a template set by the university',
-    short:
-      'A model that never saw race still wrongly flagged 49% of African-American defendants, against 37% of white defendants.',
-    summary:
-      'I trained a neural network on the COMPAS court records to predict reoffending, then measured who it gets wrong. It never saw race as an input. It still wrongly flagged 49% of African-American defendants who had not reoffended, against 37% of white defendants.',
-    note: 'The model is only 62% accurate overall, which is part of the lesson.',
-  },
-  {
     slug: 'pasta-robot',
     name: 'Pasta-Recognising Robot',
     stack: 'PyTorch, ResNet50, ROS 2',
@@ -200,17 +188,6 @@ export const projects: Project[] = [
       'A robot that recognises pasta through its camera and moves differently for each shape. 95% accurate on its own photos. Group coursework.',
     summary:
       'We fine-tuned an image classifier on 21 pasta shapes, adapted it to a robot’s own camera and ran it live. The robot drives forward for fettuccine, turns right for fusilli and reverses for penne. The adapted model got 40 of 42 test photos right.',
-  },
-  {
-    slug: 'vision-inspector',
-    name: 'Local Vision Model Inspector',
-    url: 'https://github.com/sunilbastola/vllm-inspect',
-    stack: 'Python, MLX, Qwen2.5-VL',
-    credit: 'Solo project, in progress',
-    short:
-      'Runs a vision model on a laptop to review screenshots, and times every step. In progress.',
-    summary:
-      'A tool that reviews interface screenshots with a vision model running entirely on a Mac. It records load time, time to first token, generation speed and memory use. Checked, structured output comes next.',
   },
   {
     slug: 'socrates',
