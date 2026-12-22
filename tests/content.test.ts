@@ -45,7 +45,9 @@ describe('blog content', () => {
 
       it('has a non-future date', () => {
         const parsed = blogSchema.parse(data);
-        expect(parsed.date.getTime()).toBeLessThanOrEqual(Date.now());
+        // Dates parse as midnight UTC, and "today" in Sydney starts up to 11 hours earlier.
+        const SYDNEY_OFFSET_MS = 11 * 60 * 60 * 1000;
+        expect(parsed.date.getTime()).toBeLessThanOrEqual(Date.now() + SYDNEY_OFFSET_MS);
       });
     });
   }
