@@ -1,25 +1,32 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/lora';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThemeInit from '../components/ThemeInit.astro';
+import { profile } from '../data/profile';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
   type?: string;
+  /** Use `title` as is, without the site name after it. */
+  exactTitle?: boolean;
+  /** Let the page lay out its own full-width sections. */
+  wide?: boolean;
 }
 
 const {
   title,
-  description = 'Sunil Bastola — writing about what matters.',
+  description = profile.description,
   image,
   type = 'website',
+  exactTitle = false,
+  wide = false,
 } = Astro.props;
-const fullTitle = title === 'Sunil Bastola' ? title : `${title} — Sunil Bastola`;
+const fullTitle = exactTitle ? title : `${title} — Sunil Bastola`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : new URL('/og-image.jpg', Astro.site).href;
 ---
@@ -31,7 +38,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/og-image.jpg
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
     <link rel="canonical" href={canonicalUrl.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -40,7 +47,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/og-image.jpg
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content="Sunil Bastola" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -50,7 +57,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/og-image.jpg
   <body>
     <slot name="before-header" />
     <Header />
-    <main class="site-main">
+    <main class:list={['site-main', { 'site-main--wide': wide }]}>
       <slot />
     </main>
     <slot name="after-main" />

@@ -28,7 +28,7 @@ describe.skipIf(!hasDist)('Build output', () => {
     });
 
     it('has correct <title>', () => {
-      expect($('title').text()).toBe('Sunil Bastola');
+      expect($('title').text()).toBe('Sunil Bastola, Applied AI Engineer');
     });
 
     it('has lang="en" on <html>', () => {
@@ -46,7 +46,8 @@ describe.skipIf(!hasDist)('Build output', () => {
     });
 
     it('has bio text', () => {
-      expect($('.home-bio').text()).toContain('Hi, I’m Sunil Bastola');
+      expect($('.home-bio').text()).toContain('Sunil Bastola');
+      expect($('.home-bio').text()).toContain('Applied AI engineer focused on trustworthy AI');
     });
 
     it('linkedin link is external with noopener', () => {
@@ -77,11 +78,11 @@ describe.skipIf(!hasDist)('Build output', () => {
     });
 
     it('has correct <title>', () => {
-      expect($('title').text()).toBe('Blog — Sunil Bastola');
+      expect($('title').text()).toBe('Writing — Sunil Bastola');
     });
 
     it('has a <h1>', () => {
-      expect($('main h1').text().trim()).toBe('Blog');
+      expect($('main h1').text().trim()).toBe('Writing');
     });
 
     it('does not render broken blog post links', () => {
@@ -158,6 +159,42 @@ describe.skipIf(!hasDist)('Build output', () => {
       });
     }
   );
+
+  describe('dist/resume/index.html', () => {
+    it('marks only the current job as present', () => {
+      const text = readHtml('resume/index.html')('.resume').text();
+      expect(text.match(/Present/g)).toHaveLength(1);
+      expect(text).toContain('Dec 2024 – Present');
+      expect(text).not.toContain('Expected');
+    });
+  });
+
+  describe('every page', () => {
+    const pages = [
+      'index.html',
+      'projects/index.html',
+      'resume/index.html',
+      'blog/index.html',
+      'bookshelf/index.html',
+      'favourites/index.html',
+      '404.html',
+    ];
+
+    it.each(pages)('%s has no phone number and no broken internal links', (page) => {
+      const $ = readHtml(page);
+      expect($('a[href^="tel:"]').length).toBe(0);
+      expect($('body').text()).not.toMatch(/\+61/);
+
+      $('a[href^="/"], link[rel="icon"]').each((_, el) => {
+        const path = $(el).attr('href')!.split('#')[0];
+        const found = [path, `${path}/index.html`].some((p) => existsSync(join(DIST, p)));
+        expect(found, `${page} links to ${path}`).toBe(true);
+      });
+
+      const og = new URL($('meta[property="og:image"]').attr('content')!).pathname;
+      expect(existsSync(join(DIST, og)), `${page} share image ${og}`).toBe(true);
+    });
+  });
 
   describe('dist/CNAME', () => {
     it('exists and contains the custom domain', () => {

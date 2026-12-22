@@ -7,7 +7,11 @@ import { sortPosts } from '../../utils/format';
 const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
 ---
 
-<BaseLayout title="Blog" description="Blog posts by Sunil Bastola.">
-  <h1>Blog</h1>
-  <PostList posts={posts} />
+<BaseLayout
+  title="Writing"
+  description="Notes by Sunil Bastola on AI, engineering, philosophy and startups."
+>
+  <h1>Writing</h1>
+  <p>I write here about AI, engineering, philosophy and startups.</p>
+  {posts.length > 0 ? <PostList posts={posts} /> : <p class="muted">No posts yet.</p>}
 </BaseLayout>
