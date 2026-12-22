@@ -1,28 +1,31 @@
 ---
+import { getCollection } from 'astro:content';
+
 const currentPath = Astro.url.pathname;
+// Writing joins the menu by itself once a post is published (draft: false).
+const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
+const links = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/resume', label: 'Resume' },
+  ...(hasPosts ? [{ href: '/blog', label: 'Writing' }] : []),
+];
 ---
 
 <header class="site-header">
-  <div class="site-header__left">
-    <div class="site-header__title">
-      <a href="/">Sunil Bastola</a>
-    </div>
-    <nav class="site-header__nav">
-      <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
-      <a href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
-      <a href="/bookshelf" aria-current={currentPath.startsWith('/bookshelf') ? 'page' : undefined}
-        >Bookshelf</a
-      >
-      <a
-        href="/favourites"
-        aria-current={currentPath.startsWith('/favourites') ? 'page' : undefined}>Favourites</a
-      >
-      <a href="/resume" aria-current={currentPath.startsWith('/resume') ? 'page' : undefined}
-        >Resume</a
-      >
+  <div class="wrap">
+    <a class="site-header__title" href="/">Sunil Bastola</a>
+    <nav class="site-header__nav" aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={currentPath.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle theme"></button>
   </div>
-  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle theme"> </button>
 </header>
 
 <script>

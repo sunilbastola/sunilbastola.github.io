@@ -2,31 +2,114 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import WeakToStrong from '../components/WeakToStrong.astro';
 import { getCollection } from 'astro:content';
 import profilePhoto from '../assets/sunilbastola.jpeg';
 import { sortPosts } from '../utils/format';
+import { profile, aiExperience } from '../data/profile';
 
-const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
+const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft)).slice(0, 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.description,
+  url: Astro.site?.href,
+  sameAs: [profile.linkedin, profile.github],
+  alumniOf: ['Macquarie University', 'Pokhara University'],
+};
 ---
 
-<BaseLayout title="Sunil Bastola">
-  <div class="home-bio">
-    <Image src={profilePhoto} alt="Sunil Bastola" class="home-photo" width={264} height={264} />
-    <p class="summary-text">
-      Hi, I’m <strong>Sunil Bastola</strong>. Welcome to my page.
-      <br />
-      I’m interested in <strong>Science, Engineering, AI, Philosophy and Startups</strong>, and I
-      use this page to reflect on the things I’m learning, questioning, and thinking about.
+<BaseLayout title={`${profile.name}, ${profile.role}`} exactTitle wide>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="hero__text home-bio">
+      <h1>{profile.name}</h1>
+      <p class="hero__role">{profile.tagline}</p>
+      <p>
+        I build and test AI systems people can trust. I’ve worked on deepfake detection at Truuth,
+        AI safety at TARA, and multi-agent simulations at Gigascale Laboratories.
+      </p>
+      <p class="home-links">
+        <a class="button" href="/resume">Read my resume</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">Email</a>
+      </p>
+    </div>
+    <Image
+      src={profilePhoto}
+      alt="Sunil Bastola by the harbour in Sydney at dusk"
+      class="hero__photo"
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 760px) 100vw, 45vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="band wrap" id="work">
+    <WeakToStrong />
+  </section>
+
+  <section class="band wrap">
+    <h2>Things I’ve built</h2>
+    <ProjectList />
+  </section>
+
+  <section class="band wrap">
+    <h2>Where I’ve worked on AI</h2>
+    <ul class="timeline">
+      {
+        aiExperience.map((r) => (
+          <li>
+            <span class="muted">{r.dates}</span>
+            <div>
+              <h3>{r.url ? <a href={r.url}>{r.org}</a> : r.org}</h3>
+              <p>{r.title}</p>
+            </div>
+            <p>{r.short}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      I have a Master of IT in Artificial Intelligence from Macquarie University (WAM 80.0,
+      Distinction) and an engineering background. <a href="/resume">See the full resume</a>.
     </p>
-  </div>
+  </section>
 
-  <nav class="home-links">
-    <a href="https://github.com/sunilbastola" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/sunilbastola" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://x.com" target="_blank" rel="noopener">X</a>
-    <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
-  </nav>
+  <section class="founder" id="founder">
+    <div class="wrap band">
+      <h2>I also like starting things</h2>
+      <div class="founder__cols">
+        <div>
+          <h3>Heynomad</h3>
+          <p>
+            In 2021 I founded a mobile app connecting travellers, and led its product development
+            and user research. It reached a few hundred users before closing.
+          </p>
+        </div>
+        <div>
+          <h3>MUNSA</h3>
+          <p>
+            I’m a founding member of the Macquarie University Nepalese Students Association, and
+            lead communications for a community of 100+ members.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2 class="home-section-title">Writing</h2>
-  <PostList posts={posts} />
+  {
+    posts.length > 0 && (
+      <section class="band wrap">
+        <h2 class="home-section-title">Writing</h2>
+        <PostList posts={posts} />
+      </section>
+    )
+  }
 </BaseLayout>

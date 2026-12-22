@@ -1,119 +1,132 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoleList from '../../components/RoleList.astro';
+import {
+  profile,
+  aiExperience,
+  otherExperience,
+  founderWork,
+  education,
+  skills,
+  certifications,
+  languages,
+  projects,
+  weakToStrong,
+} from '../../data/profile';
+
+const [weak, strong, ceiling] = weakToStrong.results;
 ---
 
-<BaseLayout title="Resume" description="Sunil Bastola's resume and experience overview.">
-  <!--  <p class="summary-text">
-    Continuously learning and building things that connect research, engineering, and practical AI systems.
-  </p>
--->
+<BaseLayout
+  title="Resume"
+  description="Resume of Sunil Bastola, applied AI engineer focused on trustworthy AI, based in Sydney."
+>
+  <div class="resume">
+    <header class="resume__top">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="resume__role">{profile.tagline}</p>
+        <p class="resume__contact">
+          <span>{profile.location}</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.linkedin}>linkedin.com/in/sunilbastola</a>
+          <a href={profile.github}>github.com/sunilbastola</a>
+        </p>
+      </div>
+      <button class="button" type="button" id="print-resume">Print or save as PDF</button>
+    </header>
 
-  <section>
-    <h3>Summary</h3>
-    <p class="summary-text">
-      Research-oriented AI/ML engineer with hands-on experience from internships, fellowship
-      training, and graduate coursework in deep learning and its applications across Computer
-      Vision, Natural Language Processing, Large Language Models, Generative AI, and Agentic
-      Systems. Interested in industrial and real-world applications of AI, with a focus on turning
-      research into practical, scalable solutions through technology and engineering.
-    </p>
-  </section>
+    <p>{profile.summary}</p>
 
-  <section>
-    <h3>Experiences</h3>
-    <h4>AI/ML Research Intern</h4>
-    <p>
-      <strong>Truuth (truuth.id)</strong>
-      <br />
-      Sydney, NSW <br />
-      Feb 2026 – Present
-    </p>
-    <ul>
-      <li>
-        Research, reproduce, and evaluate state-of-the-art approaches for AI-generated image
-        detection, including deepfakes, document tampering, and fraud-related visual manipulation.
-      </li>
-      <li>
-        Conduct experiments on production-grade machine learning workflows in cloud environments
-        using AWS SageMaker and Amazon S3.
-      </li>
-      <li>
-        Analyze results across model checkpoints and collaborate with engineering teams to help
-        translate R&D outcomes into production-ready systems.
-      </li>
-    </ul>
+    <section>
+      <h2>AI experience</h2>
+      <RoleList roles={aiExperience} />
+    </section>
 
-    <h4>Technical AI Safety &amp; Alignment Fellow</h4>
-    <p>
-      <strong>Technical Alignment Research Accelerator (TARA)</strong>
-      <br />
-      Sydney, NSW <br />
-      Mar 2026 – Present
-    </p>
-    <ul>
-      <li>
-        Selected for a competitive APAC technical AI safety fellowship based on the ARENA
-        curriculum, covering advanced OOP, low-level PyTorch implementation, optimization, and
-        transformer architectures.
-      </li>
-      <li>
-        Build hands-on understanding of deep learning systems and alignment-relevant research
-        through technical implementations in mechanistic interpretability, probing, and
-        reinforcement learning methods such as PPO and RLHF.
-      </li>
-      <li>
-        Analyze evaluation workflows for large language models, including dataset generation,
-        Inspect-based evals, and experimentation in agentic environments.
-      </li>
-    </ul>
-  </section>
+    <section>
+      <h2>Projects</h2>
+      <div class="role">
+        <h3><a href={weakToStrong.url}>{weakToStrong.name}</a></h3>
+        <p class="role__org">{weakToStrong.stack}</p>
+        <ul>
+          <li>
+            Replicated OpenAI’s experiment by adapting its code to run Qwen2.5-0.5B and Llama-3.2-3B
+            on the SciQ dataset.
+          </li>
+          <li>
+            Llama reached {strong.value}% accuracy using only the weaker Qwen model’s labels,
+            against
+            {weak.value}% for Qwen and {ceiling.value}% for Llama trained on true labels (one seed).
+          </li>
+        </ul>
+      </div>
+      {
+        projects.map((p) => (
+          <div class="role">
+            <h3>
+              <a href={p.url}>{p.name}</a>
+            </h3>
+            <p class="role__org">{p.stack}</p>
+            <ul>
+              <li>
+                {p.summary}
+                {p.credit.startsWith('Group') && ` ${p.credit}.`}
+              </li>
+            </ul>
+          </div>
+        ))
+      }
+    </section>
 
-  <section>
-    <h3>Education</h3>
-    <h4>Master of Information Technology (Artificial Intelligence)</h4>
-    <p>
-      <strong>Macquarie University</strong>
-      <br />
-      Sydney, NSW <br />
-      Jul 2024 – Jun 2026 (Expected)
-    </p>
-    <p>WAM: 80.0 (Distinction)</p>
-    <p>
-      <strong>Relevant Coursework:</strong> Deep Neural Networks, Advanced Computer Vision, Generative
-      Modeling, Reinforcement Learning, Graph Neural Networks, Multi-Agent Systems, Natural Language Processing
-    </p>
+    <section>
+      <h2>Education</h2>
+      <RoleList roles={education} />
+    </section>
 
-    <h4>Bachelor of Engineering (Civil Engineering)</h4>
-    <p>
-      <strong>Pokhara University</strong>
-      <br />
-      Pokhara, Nepal <br />
-      2018 – 2023
-    </p>
-    <p>
-      <strong>Relevant Coursework:</strong> Probability &amp; Statistics, Numerical Methods, Object-Oriented
-      Programming, Engineering Mathematics, Computer-Aided Design (CAD)
-    </p>
-  </section>
+    <section>
+      <h2>Technical skills</h2>
+      <dl>
+        {
+          skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
 
-  <section>
-    <h3>Skills</h3>
-    <p><strong>Programming:</strong> Python, SQL, Object-Oriented Programming, Git/GitHub, LaTeX</p>
-    <p>
-      <strong>Frameworks &amp; Tools:</strong> PyTorch, Scikit-Learn, FastAPI, Docker, AWS SageMaker,
-      Amazon S3, ROS2
-    </p>
-    <p>
-      <strong>AI / ML:</strong> Deep Learning, Transformers, Computer Vision, NLP, LLMs, Generative AI,
-      Multi-Agent Systems, Reinforcement Learning, Graph Neural Networks
-    </p>
-    <p>
-      <strong>Research:</strong> Model Evaluation, Experimental Design, Benchmarking, Data Analysis, AI
-      Safety
-    </p>
-  </section>
+    <section>
+      <h2>Founder work and leadership</h2>
+      <RoleList roles={founderWork} />
+    </section>
 
-  <section>
-    <h3>Projects</h3>
-  </section>
+    <section>
+      <h2>Other experience</h2>
+      <RoleList roles={otherExperience} />
+    </section>
+
+    <section>
+      <h2>Additional information</h2>
+      <dl>
+        <div>
+          <dt>Certifications</dt>
+          <dd>{certifications.join('; ')}</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>{languages}</dd>
+        </div>
+        <div>
+          <dt>Work rights</dt>
+          <dd>{profile.workRights}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => window.print());
+</script>

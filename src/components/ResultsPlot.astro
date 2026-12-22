@@ -1,0 +1,35 @@
+---
+import { weakToStrong } from '../data/profile';
+
+// A dot plot, so the axis can honestly start above zero. The range is printed.
+const MIN = 84;
+const MAX = 90;
+const pos = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
+const ticks = [84, 86, 88, 90];
+---
+
+<figure class="plot">
+  <figcaption>Accuracy on SciQ</figcaption>
+  <ul>
+    {
+      weakToStrong.results.map((r) => (
+        <li class={r.main ? 'plot__main' : undefined}>
+          <span class="plot__label">
+            {r.label} <small>{r.note}</small>
+          </span>
+          <span class="plot__track">
+            <span class="plot__dot" style={`left:${pos(r.value)}%`} />
+          </span>
+          <b>{r.value}%</b>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="plot__axis" aria-hidden="true">
+    <span></span>
+    <span class="plot__ticks">
+      {ticks.map((t) => <i style={`left:${pos(t)}%`}>{t}%</i>)}
+    </span>
+    <span></span>
+  </div>
+</figure>
