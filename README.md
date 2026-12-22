@@ -6,7 +6,7 @@ Personal site, resume and blog. Astro, GitHub Pages, CloudFlare DNS.
 
 ```
 src/
-  components/        # Header, Footer, RoleList, ProjectList, WeakToStrongDemo, PostList...
+  components/        # Header, Footer, RoleList, ProjectArt, WeakToStrongDemo, PostList...
   data/profile.ts    # Every fact on the site: roles, dates, projects, links. Edit here
   content/blog/      # Markdown posts (Zod-validated frontmatter)
   layouts/           # BaseLayout, PostLayout

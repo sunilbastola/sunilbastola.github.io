@@ -9,19 +9,18 @@
   --text-muted: #5b5e69;
   --text-faint: #6a6d78;
   --heading: #111319;
-  --link: #1f47d6;
+  --link: #1a3cb8;
   --link-hover: #111319;
   --border: #d9dbe2;
   --bg-code: #f2f3f7;
 
-  --blue: #1f47d6;
+  --blue: #1a3cb8;
   --orange: #f08a3c;
   --ink: #111319;
-  --dot: #d86f1e;
 
   --progress: #d86f1e;
-  --toc-active: #1f47d6;
-  --toc-marker: #1f47d6;
+  --toc-active: #1a3cb8;
+  --toc-marker: #1a3cb8;
   --font-ui: Atkinson, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --header-height: 60px;
@@ -43,7 +42,6 @@
   --link-hover: #f3f4f7;
   --border: #363945;
   --bg-code: #252833;
-  --dot: #f08a3c;
   --progress: #f08a3c;
   --toc-active: #9db2ff;
   --toc-marker: #9db2ff;
@@ -303,9 +301,7 @@ article {
   font-size: 16px;
 }
 .blog-posts,
-.built,
-.jobs ul,
-.projects {
+.jobs ul {
   margin: 0 0 20px;
   padding: 0;
   list-style: none;
@@ -371,31 +367,94 @@ article {
   font-weight: 700;
 }
 
+.art {
+  display: block;
+  width: 100%;
+  background: #2145c4;
+}
+.art .o {
+  fill: var(--orange);
+}
+.art .w {
+  fill: #a9baf5;
+}
+.art .os {
+  stroke: var(--orange);
+}
+.art .ws {
+  stroke: #a9baf5;
+}
+
+.work {
+  padding: clamp(40px, 5vw, 68px) var(--gutter);
+  background: var(--ink);
+  color: #d6d8df;
+}
+.work h2 {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: clamp(28px, 3.8vw, 44px);
+}
+.work ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work li {
+  position: relative;
+  margin: 0;
+}
+.work h3 {
+  margin: 14px 0 6px;
+  font-size: 20px;
+}
+.work a {
+  color: #fff;
+}
+.work h3 a {
+  text-decoration: none;
+}
+.work h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.work li:hover h3 a,
+.work a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+}
+.work p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.work__more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
 .lab {
   padding: clamp(40px, 5vw, 68px) var(--gutter);
   background: var(--ink);
   color: #d6d8df;
 }
-.lab__text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 48px;
-  margin-bottom: 32px;
-}
 .lab h2 {
-  grid-column: 1 / -1;
   margin: 0 0 16px;
   color: #fff;
   font-size: clamp(28px, 3.8vw, 44px);
 }
 .lab p {
-  margin: 0;
-}
-.lab a {
-  color: var(--orange);
-}
-.lab strong {
-  color: #fff;
+  max-width: 40em;
+  margin: 0 0 32px;
 }
 .demo {
   display: grid;
@@ -410,7 +469,7 @@ article {
   width: 100%;
   aspect-ratio: 1;
   margin-bottom: 12px;
-  background: #264ee0;
+  background: #2145c4;
   image-rendering: pixelated;
 }
 .demo figcaption {
@@ -472,13 +531,13 @@ article {
   color: var(--bg);
 }
 
-.pair {
+.writing {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: 48px clamp(40px, 7vw, 100px);
   padding: clamp(44px, 6vw, 80px) var(--gutter);
 }
-.pair h2,
+.writing h2,
 .jobs h2,
 .path h2 {
   margin: 0 0 12px;
@@ -487,16 +546,6 @@ article {
 .empty {
   padding: 18px 0;
   border-block: 1px solid var(--border);
-}
-.built li {
-  margin: 0 0 18px;
-}
-.built li a {
-  font-size: 20px;
-  font-weight: 700;
-}
-.built p {
-  margin: 2px 0 0;
 }
 .jobs {
   padding: 0 var(--gutter) clamp(44px, 6vw, 80px);
@@ -553,99 +602,36 @@ article {
 }
 
 /* Projects */
-.feature h2 {
-  margin-top: 0;
+.projects {
+  padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(44px, 6vw, 80px);
 }
-.feature .plot {
-  margin-top: 36px;
+.projects h1 {
+  margin: 0 0 32px;
+  font-size: clamp(34px, 5.3vw, 66px);
 }
-.plot {
-  margin: 0;
-}
-.plot figcaption {
-  margin-bottom: 8px;
-  color: var(--heading);
-  font-weight: 600;
-}
-.plot ul {
+.projects ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.plot li,
-.plot__axis {
-  display: grid;
-  grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.4em;
-  gap: 20px;
-  align-items: center;
-  margin: 0;
-}
-.plot li {
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-}
-.plot__label {
-  line-height: 1.25;
-}
-.plot small {
-  display: block;
-  color: var(--text-muted);
-  font-size: 15px;
-}
-.plot__track {
-  position: relative;
-  height: 2px;
-  background: var(--border);
-}
-.plot__dot {
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  transform: translate(-50%, -50%);
-}
-.plot__main .plot__dot {
-  width: 22px;
-  height: 22px;
-  background: var(--dot);
-}
-.plot b {
-  white-space: nowrap;
-  text-align: right;
-  font-size: 20px;
-}
-.plot__main b {
-  color: var(--heading);
-}
-.plot__axis {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-.plot__ticks {
-  position: relative;
-  height: 1.5em;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-.plot__ticks i {
-  position: absolute;
-  font-style: normal;
-  transform: translateX(-50%);
-}
-
 .projects li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 16px clamp(28px, 5vw, 64px);
+  margin: 0 0 clamp(36px, 4vw, 52px);
+}
+.projects li:last-child {
   margin: 0;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
 }
-.projects h3,
+.projects h2 {
+  margin: 0 0 10px;
+}
 .projects p {
-  margin: 0 0 4px;
+  max-width: 40em;
+  margin: 0 0 12px;
 }
-.projects .projects__meta {
-  color: var(--text-muted);
+.projects .muted {
+  margin: 0;
   font-size: 16px;
 }
 
@@ -803,19 +789,15 @@ article {
 }
 
 @media (max-width: 860px) {
-  .pair,
-  .lab__text,
+  .writing,
   .intro > div {
     grid-template-columns: minmax(0, 1fr);
   }
   .path ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .lab__text {
-    gap: 14px;
-  }
-  .lab h2 {
-    margin-bottom: 4px;
+  .work ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .jobs li {
     grid-template-columns: minmax(0, 1fr);
@@ -853,6 +835,10 @@ article {
     gap: 8px 22px;
   }
 
+  .work ul,
+  .projects li {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .demo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -866,21 +852,6 @@ article {
   .demo figcaption b {
     font-size: 17px;
     line-height: 1.25;
-  }
-
-  .plot li,
-  .plot__axis {
-    grid-template-columns: minmax(0, 1fr) 3.4em;
-    gap: 14px 16px;
-  }
-  .plot li .plot__label {
-    grid-column: 1 / -1;
-  }
-  .plot__axis > :first-child {
-    display: none;
-  }
-  .plot__ticks i:first-child {
-    transform: none;
   }
 
   .resume__top {

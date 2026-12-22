@@ -2,15 +2,14 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
-import WeakToStrongDemo from '../components/WeakToStrongDemo.astro';
+import ProjectArt from '../components/ProjectArt.astro';
 import WritingEmpty from '../components/WritingEmpty.astro';
 import { getCollection } from 'astro:content';
 import profilePhoto from '../assets/sunil-portrait.jpg';
 import { sortPosts } from '../utils/format';
-import { profile, aiExperience, projects, weakToStrong } from '../data/profile';
+import { profile, aiExperience, projects } from '../data/profile';
 
 const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft)).slice(0, 5);
-const [weak, strong, ceiling] = weakToStrong.results;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -54,29 +53,34 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="lab" id="work">
-    <div class="lab__text">
-      <h2>{weakToStrong.question}</h2>
-      <p>
-        Try it here. The teacher learns from examples, and some of them are wrong. The student
-        learns only from the teacher, and usually ends up better. The percentages show how much of
-        the truth each one gets right.
-      </p>
-      <p>
-        I ran the real experiment by adapting OpenAI’s code. On science questions, Qwen2.5-0.5B
-        scored {weak.value}%. Llama-3.2-3B, taught only by Qwen, scored <strong
-          >{strong.value}%</strong
-        >. Taught with the true answers, it scored {ceiling.value}%. That’s one run with one random
-        seed. <a href={weakToStrong.url}>See the code</a>
-      </p>
-    </div>
-    <WeakToStrongDemo />
+  <section class="work" id="work">
+    <h2>Projects</h2>
+    <ul>
+      {
+        projects.map((p) => (
+          <li>
+            <ProjectArt slug={p.slug} />
+            <h3>
+              <a href={`/projects/#${p.slug}`}>{p.name}</a>
+            </h3>
+            <p>{p.short}</p>
+          </li>
+        ))
+      }
+      <li class="work__more">
+        <a href="/projects/#demo">Try a live demo</a>
+        <a href="/projects/">How each one works</a>
+        <a href={profile.github}>All my code on GitHub</a>
+      </li>
+    </ul>
   </section>
 
-  <div class="pair">
-    <section id="writing">
+  <section class="writing" id="writing">
+    <div>
       <h2 class="home-section-title">Writing</h2>
       <p>I write about AI, engineering, philosophy and startups.</p>
+    </div>
+    <div>
       {
         posts.length > 0 ? (
           <>
@@ -87,26 +91,8 @@ const jsonLd = {
           <WritingEmpty />
         )
       }
-    </section>
-
-    <section>
-      <h2>Also built</h2>
-      <ul class="built">
-        {
-          projects.map((p) => (
-            <li>
-              <a href={p.url}>{p.name}</a>
-              <p>
-                {p.summary}
-                {p.credit.startsWith('Group') && ' Group coursework.'}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
-      <a href="/projects/">Project details</a>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <section class="jobs">
     <h2>AI work so far</h2>

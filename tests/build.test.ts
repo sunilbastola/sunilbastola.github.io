@@ -2,6 +2,7 @@
  * Build output tests. Require a pre-built dist/ — run after `npm run build`.
  * Skipped automatically if dist/ doesn't exist (e.g. fresh checkout).
  */
+import { projects } from '../src/data/profile';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -170,6 +171,18 @@ describe.skipIf(!hasDist)('Build output', () => {
       expect(text.match(/Present/g)).toHaveLength(1);
       expect(text).toContain('Dec 2024 – Present');
       expect(text).not.toContain('Expected');
+    });
+  });
+
+  describe('projects', () => {
+    it('gives every project one entry on the home page and on the projects page', () => {
+      const home = readHtml('index.html');
+      const page = readHtml('projects/index.html');
+      for (const { slug, name } of projects) {
+        expect(home(`#work a[href="/projects/#${slug}"]`).text()).toBe(name);
+        expect(page(`#${slug} h2`).text()).toBe(name);
+        expect(page(`#${slug} .art`).children().length, `${slug} drawing`).toBeGreaterThan(0);
+      }
     });
   });
 

@@ -151,51 +151,95 @@ export const certifications = [
 export const languages = 'English, Hindi, Nepali';
 
 export interface Project {
+  slug: string;
   name: string;
-  url: string;
+  /** Leave out when the code shouldn't be linked. */
+  url?: string;
   stack: string;
   credit: string;
+  /** One or two lines for the home page. */
+  short: string;
+  /** The full version, for the projects and resume pages. */
   summary: string;
+  note?: string;
 }
 
-export const weakToStrong = {
-  name: 'Weak-to-Strong Generalization',
-  question: 'Can a weak model teach a stronger one?',
-  url: 'https://github.com/sunilbastola/weak_to_strong_generalization',
-  stack: 'PyTorch, Hugging Face',
-  credit: 'Solo replication, adapted from OpenAI’s released code',
-  summary:
-    'I replicated OpenAI’s weak-to-strong experiment on the SciQ question set, adapting their code to run Qwen2.5-0.5B as the weak teacher and Llama-3.2-3B as the strong student.',
-  caveat: 'This is one run with one random seed, so treat it as a demonstration and not a finding.',
-  results: [
-    { label: 'Qwen alone', note: 'the weak teacher', value: 85.2 },
-    { label: 'Llama, taught by Qwen', note: 'never sees true labels', value: 86.7, main: true },
-    { label: 'Llama, true labels', note: 'the ceiling', value: 89.4 },
-  ],
-};
-
+// Every project gets the same space on the home page, in this order.
+// `slug` picks the drawing in src/components/ProjectArt.astro.
 export const projects: Project[] = [
   {
+    slug: 'weak-to-strong',
+    name: 'Weak-to-Strong Generalization',
+    url: 'https://github.com/sunilbastola/weak_to_strong_generalization',
+    stack: 'PyTorch, Hugging Face',
+    credit: 'Solo replication, adapted from OpenAI’s released code',
+    short:
+      'Can a weak model teach a stronger one? Llama reached 86.7% learning only from a model that scored 85.2%.',
+    summary:
+      'I adapted OpenAI’s code to test whether a weak model can teach a stronger one, using science questions from the SciQ dataset. Qwen2.5-0.5B scored 85.2%. Llama-3.2-3B, taught only by Qwen, scored 86.7%, and 89.4% when taught with the true answers.',
+    note: 'This is one run with one random seed, so treat it as a demonstration and not a finding.',
+  },
+  {
+    slug: 'recidivism-bias',
+    name: 'Recidivism Bias Check',
+    url: 'https://github.com/sunilbastola/comp6400',
+    stack: 'Python, pandas, scikit-learn',
+    credit: 'Solo coursework, from a template set by the university',
+    short:
+      'A model that never saw race still wrongly flagged 49% of African-American defendants, against 37% of white defendants.',
+    summary:
+      'I trained a neural network on the COMPAS court records to predict reoffending, then measured who it gets wrong. It never saw race as an input. It still wrongly flagged 49% of African-American defendants who had not reoffended, against 37% of white defendants.',
+    note: 'The model is only 62% accurate overall, which is part of the lesson.',
+  },
+  {
+    slug: 'pasta-robot',
+    name: 'Pasta-Recognising Robot',
+    stack: 'PyTorch, ResNet50, ROS 2',
+    credit: 'Group coursework with five classmates. I wrote the deployment report',
+    short:
+      'A robot that recognises pasta through its camera and moves differently for each shape. 95% accurate on its own photos. Group coursework.',
+    summary:
+      'We fine-tuned an image classifier on 21 pasta shapes, adapted it to a robot’s own camera and ran it live. The robot drives forward for fettuccine, turns right for fusilli and reverses for penne. The adapted model got 40 of 42 test photos right.',
+  },
+  {
+    slug: 'vision-inspector',
+    name: 'Local Vision Model Inspector',
+    url: 'https://github.com/sunilbastola/vllm-inspect',
+    stack: 'Python, MLX, Qwen2.5-VL',
+    credit: 'Solo project, in progress',
+    short:
+      'Runs a vision model on a laptop to review screenshots, and times every step. In progress.',
+    summary:
+      'A tool that reviews interface screenshots with a vision model running entirely on a Mac. It records load time, time to first token, generation speed and memory use. Checked, structured output comes next.',
+  },
+  {
+    slug: 'socrates',
     name: 'Socrates AI',
     url: 'https://github.com/sunilbastola/socrates_chat',
     stack: 'React, FastAPI, Docker, Llama 3.1',
     credit: 'Solo project',
+    short:
+      'A chat app told to hold back the answer and reply with a question that makes you think.',
     summary:
-      'A Socratic chat app, built and deployed with a React front end and a containerised FastAPI backend.',
+      'A chat app that teaches the way Socrates did. It is told to hold back direct answers and end every reply with a question. I built and deployed it with a React front end and a containerised FastAPI backend.',
   },
   {
+    slug: 'resume-analyser',
     name: 'AI Resume Analyser',
     url: 'https://github.com/sunilbastola/ai-resume-analyzer',
     stack: 'FastAPI, Sentence Transformers, JavaScript',
     credit: 'Solo project',
+    short: 'Scores a resume against a job description by comparing what the two texts mean.',
     summary:
       'A web app and API that score a resume against a job description using sentence embeddings.',
   },
   {
+    slug: 'paper-recommender',
     name: 'Research Paper Recommender',
     url: 'https://github.com/sunilbastola/paper_recommender',
     stack: 'scikit-learn, Sentence Transformers, Gemini, Streamlit',
     credit: 'Group coursework. I contributed the technical analysis and the Streamlit app',
+    short: 'Searches arXiv and suggests papers close to the one you need. Group coursework.',
     summary: 'A tool that searches and recommends arXiv papers.',
   },
 ];
