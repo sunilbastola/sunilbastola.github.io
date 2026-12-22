@@ -1,22 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectList from '../../components/ProjectList.astro';
-import WeakToStrong from '../../components/WeakToStrong.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import WeakToStrongDemo from '../../components/WeakToStrongDemo.astro';
+import { projects } from '../../data/profile';
 ---
 
 <BaseLayout
   title="Projects"
-  description="AI projects by Sunil Bastola: a weak-to-strong generalization replication, a Socratic chat app, a resume analyser and a paper recommender."
+  description="AI projects by Sunil Bastola: a weak-to-strong replication, a pasta-recognising robot, a Socratic chat app, a resume analyser and a paper recommender."
   wide
 >
-  <div class="wrap page-top">
+  <section class="projects">
     <h1>Projects</h1>
-  </div>
-  <section class="wrap">
-    <WeakToStrong />
+    <ul>
+      {
+        projects.map((p) => (
+          <li id={p.slug}>
+            <ProjectArt slug={p.slug} />
+            <div>
+              <h2>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h2>
+              <p>
+                {p.summary} {p.note}
+                {p.slug === 'weak-to-strong' && <a href="#demo">Try the demo</a>}
+              </p>
+              <p class="muted">
+                {p.stack}
+                <br />
+                {p.credit}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
-  <section class="band wrap">
-    <h2>Other projects</h2>
-    <ProjectList />
+
+  <section class="lab">
+    <h2>Teach a stronger model yourself</h2>
+    <p>
+      This is a toy version of the weak-to-strong project. The teacher learns from examples, and
+      some of them are wrong. The student learns only from the teacher, and usually ends up better.
+      The percentages show how much of the truth each one gets right.
+    </p>
+    <WeakToStrongDemo />
   </section>
 </BaseLayout>

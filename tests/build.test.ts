@@ -2,6 +2,7 @@
  * Build output tests. Require a pre-built dist/ — run after `npm run build`.
  * Skipped automatically if dist/ doesn't exist (e.g. fresh checkout).
  */
+import { projects } from '../src/data/profile';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -47,7 +48,11 @@ describe.skipIf(!hasDist)('Build output', () => {
 
     it('has bio text', () => {
       expect($('.home-bio').text()).toContain('Sunil Bastola');
-      expect($('.home-bio').text()).toContain('Applied AI engineer focused on trustworthy AI');
+      expect($('.home-bio').text()).toContain('applied AI engineer focused on trustworthy AI');
+    });
+
+    it('always has Writing in the menu', () => {
+      expect($('.site-header__nav a[href="/blog/"]').text().trim()).toBe('Writing');
     });
 
     it('linkedin link is external with noopener', () => {
@@ -169,6 +174,18 @@ describe.skipIf(!hasDist)('Build output', () => {
     });
   });
 
+  describe('projects', () => {
+    it('gives every project one entry on the home page and on the projects page', () => {
+      const home = readHtml('index.html');
+      const page = readHtml('projects/index.html');
+      for (const { slug, name } of projects) {
+        expect(home(`#work a[href="/projects/#${slug}"]`).text()).toBe(name);
+        expect(page(`#${slug} h2`).text()).toBe(name);
+        expect(page(`#${slug} .art`).children().length, `${slug} drawing`).toBeGreaterThan(0);
+      }
+    });
+  });
+
   describe('every page', () => {
     const pages = [
       'index.html',
@@ -187,7 +204,9 @@ describe.skipIf(!hasDist)('Build output', () => {
 
       $('a[href^="/"], link[rel="icon"]').each((_, el) => {
         const path = $(el).attr('href')!.split('#')[0];
-        const found = [path, `${path}/index.html`].some((p) => existsSync(join(DIST, p)));
+        const found = [path, `${path.replace(/\/$/, '')}/index.html`].some((p) =>
+          existsSync(join(DIST, p))
+        );
         expect(found, `${page} links to ${path}`).toBe(true);
       });
 

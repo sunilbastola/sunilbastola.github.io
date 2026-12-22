@@ -1,0 +1,105 @@
+---
+import { LESSONS, SIZE, makeStudent, makeTeacher, rng } from '../utils/weak-to-strong';
+
+// One small drawing per project, all in the same two colours. The text beside
+// each one carries the facts, so these are hidden from screen readers.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+/** Turns rows of on/off squares into one compact path. */
+function pixels(rows: boolean[][], x0: number, y0: number, size: number) {
+  let d = '';
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (!row[x]) continue;
+      let end = x;
+      while (row[end + 1]) end++;
+      const w = (end - x + 1) * size;
+      d += `M${x0 + x * size} ${y0 + y * size}h${w}v${size}h${-w}z`;
+      x = end;
+    }
+  });
+  return d;
+}
+
+function studentPicture() {
+  const random = rng(38);
+  const student = makeStudent(makeTeacher(random, 0.2).answer, random);
+  student.learn(LESSONS);
+  const cells = student.cells();
+  // The middle 24 rows of the student's square, to fit a wide frame.
+  const rows = Array.from({ length: 24 }, (_, y) =>
+    cells.slice((y + 8) * SIZE, (y + 9) * SIZE).map((c) => !c)
+  );
+  return pixels(rows, 0, 0, 5);
+}
+
+const question = ['01110', '10001', '00001', '00010', '00100', '00000', '00100'].map((r) =>
+  Array.from(r, (c) => c === '1')
+);
+
+const papers = [
+  [22, 26],
+  [44, 88],
+  [66, 44],
+  [84, 98],
+  [112, 22],
+  [146, 92],
+  [158, 34],
+  [180, 68],
+  [30, 60],
+  [184, 104],
+];
+const near = [
+  [66, 44],
+  [112, 22],
+  [146, 92],
+];
+---
+
+<svg class="art" viewBox="0 0 200 120" aria-hidden="true" fill="none">
+  {slug === 'weak-to-strong' && <path class="o" d={studentPicture()} />}
+
+  {
+    slug === 'pasta-robot' && (
+      <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="os" d="M26 24q7 9 0 18t0 18M39 24q7 9 0 18t0 18M52 24q7 9 0 18t0 18" />
+        <path
+          class="os"
+          d="M91 22c0 11 18 10 18 21s-18 10-18 21M109 22c0 11-18 10-18 21s18 10 18 21"
+        />
+        <path class="os" d="M148 32l26-9v32l-26 9zM157 38v14M165 35v14" />
+        <path class="ws" d="M39 100V82m-8 8 8-8 8 8M88 91h22m-8-8 8 8-8 8M161 82v18m-8-8 8 8 8-8" />
+      </g>
+    )
+  }
+
+  {slug === 'socrates' && <path class="o" d={pixels(question, 70, 18, 12)} />}
+
+  {
+    slug === 'resume-analyser' && (
+      <>
+        <path
+          class="w"
+          d="M20 22h60v7H20zM20 52h44v7H20zM20 82h52v7H20zM126 37h54v7h-54zM126 67h42v7h-42z"
+        />
+        <path class="o" d="M20 37h50v7H20zM20 67h60v7H20zM126 22h54v7h-54zM126 82h54v7h-54z" />
+        <path class="os" stroke-width="3" d="M74 40.500L122 25.500M84 70.500L122 85.500" />
+      </>
+    )
+  }
+
+  {
+    slug === 'paper-recommender' && (
+      <>
+        <path class="os" stroke-width="3" d={near.map(([x, y]) => `M104 62L${x} ${y}`).join('')} />
+        {papers.map(([x, y]) => (
+          <circle class={near.some((n) => n[0] === x) ? 'o' : 'w'} cx={x} cy={y} r="6" />
+        ))}
+        <circle class="o" cx="104" cy="62" r="11" />
+      </>
+    )
+  }
+</svg>

@@ -15,7 +15,7 @@ const { posts } = Astro.props;
       <li>
         <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
         <div class="blog-post-info">
-          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
           {post.data.description && <p class="blog-post-desc">{post.data.description}</p>}
         </div>
       </li>

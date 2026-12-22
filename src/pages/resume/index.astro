@@ -11,10 +11,7 @@ import {
   certifications,
   languages,
   projects,
-  weakToStrong,
 } from '../../data/profile';
-
-const [weak, strong, ceiling] = weakToStrong.results;
 ---
 
 <BaseLayout
@@ -45,28 +42,13 @@ const [weak, strong, ceiling] = weakToStrong.results;
 
     <section>
       <h2>Projects</h2>
-      <div class="role">
-        <h3><a href={weakToStrong.url}>{weakToStrong.name}</a></h3>
-        <p class="role__org">{weakToStrong.stack}</p>
-        <ul>
-          <li>
-            Replicated OpenAI’s experiment by adapting its code to run Qwen2.5-0.5B and Llama-3.2-3B
-            on the SciQ dataset.
-          </li>
-          <li>
-            Llama reached {strong.value}% accuracy using only the weaker Qwen model’s labels,
-            against
-            {weak.value}% for Qwen and {ceiling.value}% for Llama trained on true labels (one seed).
-          </li>
-        </ul>
-      </div>
       {
         projects.map((p) => (
           <div class="role">
-            <h3>
-              <a href={p.url}>{p.name}</a>
-            </h3>
-            <p class="role__org">{p.stack}</p>
+            <div class="role__head">
+              <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+              <p class="role__org">{p.stack}</p>
+            </div>
             <ul>
               <li>
                 {p.summary}
