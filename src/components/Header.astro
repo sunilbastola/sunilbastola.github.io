@@ -1,13 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
-
 const currentPath = Astro.url.pathname;
-// Writing joins the menu by itself once a post is published (draft: false).
-const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 const links = [
+  { href: '/blog', label: 'Writing' },
   { href: '/projects', label: 'Projects' },
   { href: '/resume', label: 'Resume' },
-  ...(hasPosts ? [{ href: '/blog', label: 'Writing' }] : []),
 ];
 ---
 

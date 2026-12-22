@@ -31,7 +31,7 @@ npm run build    # dist/
 4. Commit to `main`. The post is live in a minute or two.
 
 Set `draft: true` to keep a post off the site. The draft is still public in this repository.
-The Writing link and the home page section appear by themselves once one post is published.
+The home page and the Writing page list published posts by themselves, newest first.
 If the Actions tab shows a failed deploy, the site stays as it was until the post is fixed.
 
 ## Deploy

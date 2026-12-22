@@ -50,6 +50,10 @@ describe.skipIf(!hasDist)('Build output', () => {
       expect($('.home-bio').text()).toContain('Applied AI engineer focused on trustworthy AI');
     });
 
+    it('always has Writing in the menu', () => {
+      expect($('.site-header__nav a[href="/blog"]').text().trim()).toBe('Writing');
+    });
+
     it('linkedin link is external with noopener', () => {
       const li = $('.home-links a[href*="linkedin"]');
       expect(li.attr('rel')).toContain('noopener');
